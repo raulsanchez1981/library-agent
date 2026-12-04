@@ -38,6 +38,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Trivy lee los pom de ~/.m2; si no están, los pide a Maven Central, que limita
+      # las IPs de GitHub con 429 Too Many Requests y hace fallar el escaneo
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Poblar la caché de Maven
+        run: mvn -B -q dependency:resolve
+
       - name: Escanear dependencias y Dockerfile
         uses: aquasecurity/trivy-action@master
         with:
