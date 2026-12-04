@@ -2,3 +2,8 @@
 # (Spring Boot 4); la rama 6.2 que usa Spring Boot 3.5 no tiene parche. La aplicación no usa XsltView
 # ni ninguna vista XSLT (es una API REST). Quitar al migrar a Spring Boot 4.
 CVE-2026-47884
+
+# CVE-2026-47890 (spring-webmvc, CRITICAL): corrupción de Server-Sent Events al renderizar vistas. Solo se
+# corrige en Spring Framework 7.0.9; sin parche en 6.2. La aplicación no usa SSE (SseEmitter) ni vistas.
+# Quitar al migrar a Spring Boot 4.
+CVE-2026-47890
