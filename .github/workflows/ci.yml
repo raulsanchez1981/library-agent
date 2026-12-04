@@ -1,12 +1,9 @@
 name: CI
 
-# Se ejecuta en cada PR contra main o develop,
-# y también en push directo a develop (solo posible para admins)
+# Se ejecuta en cada PR contra main
 on:
   pull_request:
-    branches: [main, develop]
-  push:
-    branches: [develop]
+    branches: [main]
 
 jobs:
 

@@ -10,12 +10,18 @@ services:
       ACCESS_TOKEN: ${GITHUB_ACCESS_TOKEN}
       RUNNER_WORKDIR: /tmp/github-runner
       LABELS: self-hosted,linux,roshar
+      # reutiliza el registro tras un reinicio (si no, bucle 'already configured')
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /runner/data
+      # con reutilización, no darse de baja en GitHub al parar el contenedor
+      DISABLE_AUTOMATIC_DEREGISTRATION: "true"
     volumes:
       # Acceso al socket Docker para que el runner pueda ejecutar docker compose
       - /var/run/docker.sock:/var/run/docker.sock
       - runner_work:/tmp/github-runner
+      - runner_data:/runner/data
       # El runner necesita acceder al .env.prod del proyecto
       - /opt/libraryagent:/opt/libraryagent:ro
 
 volumes:
   runner_work:
+  runner_data:
