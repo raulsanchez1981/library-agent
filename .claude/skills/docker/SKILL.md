@@ -60,7 +60,7 @@ services:
 
 ## docker-compose.prod.yml (producción en roshar)
 
-Solo incluye: app Spring Boot + Redis. PostgreSQL vive en scadrial (192.168.1.102).
+Solo incluye: app Spring Boot + Redis. PostgreSQL vive en scadrial (192.168.50.102).
 
 ```yaml
 services:
@@ -69,7 +69,7 @@ services:
     container_name: libraryagent-app
     restart: unless-stopped
     environment:
-      DB_HOST: 192.168.1.102
+      DB_HOST: 192.168.50.102
       DB_PORT: 5432
       # resto de variables desde .env.prod
     ports:
@@ -100,7 +100,7 @@ Reglas:
 
 - Nunca hardcodear valores en docker-compose — siempre `${VARIABLE}`
 - En producción, las variables vienen de `/opt/libraryagent/.env.prod` pasado con `--env-file`
-- La IP de scadrial (192.168.1.102) es la única excepción: es infraestructura fija, no un secret
+- La IP de scadrial (192.168.50.102) es la única excepción: es infraestructura fija, no un secret
 
 ## Redes
 

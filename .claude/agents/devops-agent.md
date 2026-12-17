@@ -24,8 +24,8 @@ Lee y aplica `.claude/skills/docker/SKILL.md` antes de cualquier cambio.
 
 ## Arquitectura del stack
 
-- **roshar** (VM apps, IP 192.168.1.101): Spring Boot + Redis + Portainer + Nginx Proxy Manager + cloudflared
-- **scadrial** (VM BBDD, IP 192.168.1.102): PostgreSQL
+- **roshar** (VM apps, IP 192.168.50.101): Spring Boot + Redis + Portainer + Nginx Proxy Manager + cloudflared
+- **scadrial** (VM BBDD, IP 192.168.50.102): PostgreSQL
 - **Acceso público**: Cloudflare Tunnel → NPM → app (puerto 8080)
 - **Context path**: `/library-agent` (todos los endpoints bajo `/library-agent/api/v1/...`)
 - **Actuator**: `/library-agent/actuator/health`

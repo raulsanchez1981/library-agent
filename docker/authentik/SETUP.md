@@ -4,11 +4,11 @@ Checklist de tareas manuales tras crear los contenedores. Ejecutar en orden.
 
 ---
 
-## 1. Crear usuario y base de datos en scadrial (192.168.1.102)
+## 1. Crear usuario y base de datos en scadrial (192.168.50.102)
 
 ```bash
 # Desde tu máquina de desarrollo, conectar a scadrial
-ssh raul@192.168.1.102
+ssh raul@192.168.50.102
 
 # Abrir consola PostgreSQL como superusuario
 sudo -u postgres psql
@@ -113,7 +113,7 @@ En la UI de NPM, crear un nuevo **Proxy Host**:
 
 - **Domain Names**: `auth.mistborn.cv`
 - **Scheme**: `http`
-- **Forward Hostname/IP**: IP de roshar en red local (ej. `192.168.1.101`)
+- **Forward Hostname/IP**: IP de roshar en red local (ej. `192.168.50.101`)
 - **Forward Port**: `9000`
 - **Websockets Support**: **habilitado** (obligatorio para Authentik)
 - **Block Common Exploits**: habilitado

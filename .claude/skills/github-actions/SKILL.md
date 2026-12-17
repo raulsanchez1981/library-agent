@@ -82,7 +82,7 @@ jobs:
 
 ### Convenciones CD
 
-- El runner self-hosted (`roshar`) tiene acceso a la red local (scadrial en 192.168.1.102)
+- El runner self-hosted (`roshar`) tiene acceso a la red local (scadrial en 192.168.50.102)
 - Las variables de entorno de producción viven en `/opt/libraryagent/.env.prod` en roshar — **nunca en el repo**
 - Health check via `docker inspect` (no curl): no depende de herramientas adicionales en el contenedor
 - `|| true` en el paso de parada para que no falle si los contenedores no existen
